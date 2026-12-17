@@ -5,8 +5,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-17T19:44:44+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_data_timestamp": "2026-12-17T23:19:51+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 31,
       "incidents": [
         {
@@ -203,8 +203,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-17T19:53:37+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_data_timestamp": "2026-12-17T23:18:37+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -219,10 +219,10 @@
     "ema_verde": {
       "monitoring_since": "2026-08-22T12:09:31.885612+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 343.0h",
+      "current_reason": "Sin datos nuevos hace 346.4h",
       "down_since": "2026-12-03T20:13:56.087048+00:00",
       "last_data_timestamp": "2026-12-03T12:58:30+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -259,7 +259,7 @@
           "start": "2026-12-03T20:13:56.087048+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 343.0h"
+          "reason": "Sin datos nuevos hace 346.4h"
         }
       ],
       "display_name": "EMA Verde (Facultad, en prueba)"
@@ -270,7 +270,7 @@
       "current_reason": "No se pudo conectar: HTTP 204",
       "down_since": "2026-10-02T19:41:02.541438+00:00",
       "last_data_timestamp": "2026-10-02T14:52:45+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -284,12 +284,12 @@
     },
     "es7_ep20": {
       "monitoring_since": "2026-08-22T12:09:31.885612+00:00",
-      "current_status": "up",
-      "current_reason": null,
-      "down_since": null,
+      "current_status": "down",
+      "current_reason": "No se pudo conectar: HTTP 204",
+      "down_since": "2026-12-17T23:20:42.081768+00:00",
       "last_data_timestamp": "2026-12-17T19:09:37+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
-      "current_issue_number": 8,
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
+      "current_issue_number": 9,
       "incidents": [
         {
           "start": "2026-09-02T17:08:55.558860+00:00",
@@ -338,6 +338,12 @@
           "end": "2026-11-22T20:31:22.217635+00:00",
           "duration_minutes": 1899.3,
           "reason": "No se pudo conectar: HTTP 204"
+        },
+        {
+          "start": "2026-12-17T23:20:42.081768+00:00",
+          "end": null,
+          "duration_minutes": null,
+          "reason": "No se pudo conectar: HTTP 204"
         }
       ],
       "display_name": "ES7 / EP20"
@@ -347,8 +353,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-17T19:57:46+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_data_timestamp": "2026-12-17T23:21:28+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 5,
       "incidents": [
         {
@@ -389,8 +395,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-17T19:54:50+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_data_timestamp": "2026-12-17T23:18:19+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 9,
       "incidents": [
         {
@@ -453,10 +459,10 @@
     "bavio_temp_hum": {
       "monitoring_since": "2026-08-26T01:14:18.709430+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 21.1h",
+      "current_reason": "Sin datos nuevos hace 24.4h",
       "down_since": "2026-12-17T02:37:34.778766+00:00",
       "last_data_timestamp": "2026-12-16T22:53:48+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 4,
       "incidents": [
         {
@@ -481,7 +487,7 @@
           "start": "2026-12-17T02:37:34.778766+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 21.1h"
+          "reason": "Sin datos nuevos hace 24.4h"
         }
       ],
       "display_name": "EP N°23 (Bavío / EMA Violeta) — Temp/Humedad"
@@ -489,10 +495,10 @@
     "bavio_pluvio": {
       "monitoring_since": "2026-08-26T01:14:18.709430+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 21.1h",
+      "current_reason": "Sin datos nuevos hace 24.4h",
       "down_since": "2026-12-17T02:37:34.778766+00:00",
       "last_data_timestamp": "2026-12-16T22:53:48+00:00",
-      "last_check": "2026-12-17T19:57:30.291191+00:00",
+      "last_check": "2026-12-17T23:20:42.081768+00:00",
       "current_issue_number": 4,
       "incidents": [
         {
@@ -517,7 +523,7 @@
           "start": "2026-12-17T02:37:34.778766+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 21.1h"
+          "reason": "Sin datos nuevos hace 24.4h"
         }
       ],
       "display_name": "EP N°23 (Bavío / EMA Violeta) — Pluviómetro"
