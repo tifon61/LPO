@@ -3,9 +3,9 @@
   "current_status": "up",
   "current_reason": null,
   "down_since": null,
-  "last_data_timestamp": "2026-12-11T10:05:00+00:00",
-  "last_check": "2026-12-11T10:12:46.838308+00:00",
-  "current_issue_number": 10,
+  "last_data_timestamp": "2026-12-19T21:25:00+00:00",
+  "last_check": "2026-12-19T21:32:20.239446+00:00",
+  "current_issue_number": 13,
   "incidents": [
     {
       "start": "2026-08-25T15:13:16.783215+00:00",
@@ -66,6 +66,24 @@
       "end": "2026-11-05T22:50:27.522241+00:00",
       "duration_minutes": 789.4,
       "reason": "Datos desactualizados: último registro hace 11.1h"
+    },
+    {
+      "start": "2026-12-17T23:20:20.718427+00:00",
+      "end": "2026-12-18T02:32:20.124691+00:00",
+      "duration_minutes": 192.0,
+      "reason": "No se pudo conectar: <urlopen error timed out>"
+    },
+    {
+      "start": "2026-12-18T08:45:18.823426+00:00",
+      "end": "2026-12-18T15:30:00.733379+00:00",
+      "duration_minutes": 404.7,
+      "reason": "No se pudo conectar: <urlopen error _ssl.c:1063: The handshake operation timed out>"
+    },
+    {
+      "start": "2026-12-19T18:25:19.181451+00:00",
+      "end": "2026-12-19T21:32:20.239446+00:00",
+      "duration_minutes": 187.0,
+      "reason": "No se pudo conectar: <urlopen error timed out>"
     }
   ]
 }
