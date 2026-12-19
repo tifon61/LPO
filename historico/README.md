@@ -3,8 +3,12 @@
 Programa aparte de `programa/` (el de carga diaria de LPO) — este lee los
 Excel anuales con décadas de observaciones ya cargadas (uno por año) y los
 junta en una base SQLite local, para poder ver/graficar cualquier período
-y exportarlo a CSV. Corre 100% local en esta computadora: no sincroniza
-con ningún servidor ni Google Sheet, no sube nada a ningún lado.
+y exportarlo a CSV. Además, puede traer (de solo lectura) lo que ya está
+cargado en la misma Google Sheet que usan `programa/` y la web, así el
+año en curso se va completando solo sin depender de un Excel a mano en
+paralelo. Nunca escribe nada en la Sheet ni en los Excel — solo lee y
+guarda en su propia base local (`historico.db`), en esta misma
+computadora.
 
 ## Formato esperado de los Excel
 
@@ -85,37 +89,45 @@ azul) y su propio acceso directo — no reemplaza ni se mezcla con
    actualiza en vez de agregarse de nuevo. Así que no pasa nada si se
    aprieta "Actualizar año actual" varias veces seguidas, o si se vuelve
    a hacer "Importar todo" sobre la misma carpeta.
-4. **Ver / graficar un período** — elegís la variable y el rango de
+4. **Actualizar desde la Sheet** — trae las observaciones que ya están
+   cargadas en la misma Google Sheet que usan `programa/` y la web
+   (necesita internet). Las descartadas no se traen. Igual que con los
+   Excel, una observación que ya existía (misma fecha+hora) se actualiza
+   en vez de duplicarse — se puede apretar las veces que haga falta.
+5. **Ver / graficar un período** — elegís la variable y el rango de
    fechas (dd/mm/aaaa), apretás "Graficar" y se dibuja la serie + se
    llena la tabla de abajo (si el período es muy largo, la tabla solo
    muestra las primeras 2000 filas, pero el gráfico y el CSV sí usan
    todo el período).
-5. **Exportar período a CSV** — exporta exactamente lo que se graficó la
-   última vez, con BOM UTF-8 y la directiva `sep=,` para que Excel en
+6. **Exportar período a CSV** — exporta exactamente lo que se graficó la
+   última vez. Antes de exportar, deja elegir con un tilde qué variables
+   incluir (Fecha y Hora van siempre); recuerda la elección para la
+   próxima vez. Usa BOM UTF-8 y la directiva `sep=,` para que Excel en
    configuración regional argentina no mezcle todo en una sola columna.
-6. **Extremos** — para una variable y un período, el valor más alto y más
+7. **Extremos** — para una variable y un período, el valor más alto y más
    bajo registrado con su fecha y hora exactas, más el ranking de los 10
    más extremos en cada sentido.
-7. **Climatología mensual** — para cada mes del año (independiente del
+8. **Climatología mensual** — para cada mes del año (independiente del
    año calendario), el promedio histórico a lo largo de todos los años
    cargados, con gráfico, más el año en que ese mes tuvo el valor más alto
    y el más bajo. Para la lluvia, en vez de promedio muestra el total
    acumulado típico de ese mes (tiene más sentido que promediar lecturas
    sueltas).
-8. **Climatología estacional** — lo mismo que la mensual pero agrupado de
+9. **Climatología estacional** — lo mismo que la mensual pero agrupado de
    a 3 meses (Verano/Otoño/Invierno/Primavera, hemisferio sur). El verano
    incluye diciembre del año anterior (ej. "Verano 1991" = dic 1990 + ene
    y feb 1991).
-9. **Informe de una estación** — compara una estación del año puntual
-   (ej. "Invierno 2025") contra el promedio histórico de esa misma
-   estación, variable por variable, para ver rápido si vino más cálido/
-   frío/lluvioso que lo normal.
+10. **Informe de una estación** — compara una estación del año puntual
+    (ej. "Invierno 2025") contra el promedio histórico de esa misma
+    estación, variable por variable, para ver rápido si vino más cálido/
+    frío/lluvioso que lo normal.
 
 ## Estructura
 
 - `main.py` — interfaz (ttkbootstrap/Tkinter): importar, graficar, tabla, exportar CSV, extremos, climatología e informes.
 - `importador.py` — lectura de los Excel anuales (.xlsx y .xls) y conversión a filas listas para la base.
+- `sync_sheet.py` — trae (de solo lectura) las observaciones ya cargadas en la Google Sheet de `programa/`.
 - `db.py` — almacenamiento local en SQLite, incluidas las consultas de extremos y climatología.
-- `config.py` — recuerda la carpeta de los Excel (para "Actualizar año actual").
+- `config.py` — recuerda la carpeta de los Excel (para "Actualizar año actual") y las columnas elegidas para exportar a CSV.
 - `rutas.py` — resuelve dónde guardar la base y dónde están los recursos (ícono, logo), tanto corriendo `python main.py` como empaquetado en un `.exe`.
 - `img/logo-historico.png`, `icono.ico` — el logo de la estación, recoloreado en azul (el del programa de carga diaria es dorado), para distinguir de un vistazo qué ventana es cada una cuando están las dos abiertas.

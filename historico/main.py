@@ -2,10 +2,13 @@
 Archivo Histórico de Observaciones — visor standalone.
 
 Importa los Excel anuales (uno por año, mismo formato desde hace décadas)
-a una base SQLite local, y permite elegir una variable + un período para
-graficarlo, verlo en tabla, exportarlo a CSV, buscar valores extremos
-(máximos/mínimos con fecha), ver la climatología mensual/estacional y
-armar un informe de una estación del año puntual contra lo normal.
+a una base SQLite local, y puede además traer directo (de solo lectura)
+lo que ya está cargado en la Google Sheet del programa de carga diaria,
+para que el año en curso se vaya completando solo. Permite elegir una
+variable + un período para graficarlo, verlo en tabla, exportarlo a CSV
+(eligiendo qué columnas), buscar valores extremos (máximos/mínimos con
+fecha), ver la climatología mensual/estacional y armar un informe de una
+estación del año puntual contra lo normal.
 """
 import csv
 import os
@@ -22,6 +25,7 @@ from PIL import Image, ImageTk
 import config
 import db
 import importador
+import sync_sheet
 from rutas import ruta_recurso
 
 COLOR_ACENTO = "#1e3a8a"
@@ -121,6 +125,7 @@ class App(ttk.Window):
 
         self._armar_encabezado()
         self._armar_importar()
+        self._armar_actualizar_sheet()
 
         notebook = ttk.Notebook(self)
         notebook.pack(fill="both", expand=True, padx=12, pady=(0, 12))
@@ -282,6 +287,59 @@ class App(ttk.Window):
             mensaje += f"\n\n{len(errores)} archivo(s) con error (no se pudieron leer):\n"
             mensaje += "\n".join(errores[:15])
         messagebox.showinfo("Importación terminada", mensaje)
+
+    # ---------- Actualizar desde la Google Sheet ----------
+
+    def _armar_actualizar_sheet(self):
+        marco = ttk.Labelframe(self, text=" Sumar lo cargado por el otro programa ", padding=10)
+        marco.pack(fill="x", padx=12, pady=(0, 10))
+        ttk.Label(
+            marco,
+            text="Trae lo que ya está cargado en la misma Google Sheet que usan el programa de carga "
+            "diaria y la web (de solo lectura: esto nunca escribe nada ahí) y lo suma a esta base — "
+            "así no hace falta mantener a mano un Excel del año en curso en paralelo.",
+            wraplength=1000, justify="left",
+        ).pack(anchor="w", pady=(0, 8))
+
+        self.boton_actualizar_sheet = ttk.Button(
+            marco, text="Actualizar desde la Sheet", command=self._actualizar_desde_sheet, bootstyle="primary",
+        )
+        self.boton_actualizar_sheet.pack(anchor="w")
+
+        self.label_estado_sheet = ttk.Label(marco, text="", bootstyle="secondary")
+        self.label_estado_sheet.pack(anchor="w", pady=(6, 0))
+
+    def _actualizar_desde_sheet(self):
+        self.boton_actualizar_sheet.config(state="disabled")
+        self.label_estado_sheet.config(text="Consultando la Sheet...")
+        threading.Thread(target=self._actualizar_desde_sheet_en_hilo, daemon=True).start()
+
+    def _actualizar_desde_sheet_en_hilo(self):
+        cfg = config.cargar()
+        url = cfg.get("apps_script_url") or sync_sheet.VALORES_POR_DEFECTO["apps_script_url"]
+        token = cfg.get("apps_script_token") or sync_sheet.VALORES_POR_DEFECTO["apps_script_token"]
+        try:
+            cantidad = sync_sheet.actualizar_desde_sheet(url, token)
+            self.after(0, lambda: self._actualizar_desde_sheet_terminado(cantidad=cantidad))
+        except Exception as e:
+            self.after(0, lambda: self._actualizar_desde_sheet_terminado(error=str(e)))
+
+    def _actualizar_desde_sheet_terminado(self, cantidad=None, error=None):
+        self.boton_actualizar_sheet.config(state="normal")
+        if error:
+            self.label_estado_sheet.config(text="No se pudo actualizar — ver el detalle.")
+            messagebox.showerror(
+                "Actualizar desde la Sheet",
+                f"No se pudo traer los datos de la Sheet:\n{error}\n\n"
+                "Revisá la conexión a internet e intentá de nuevo.",
+            )
+            return
+        self.label_estado_sheet.config(text=f"Listo: {cantidad} observación(es) sumada(s)/actualizada(s).")
+        self._actualizar_rango_disponible()
+        messagebox.showinfo(
+            "Actualizar desde la Sheet",
+            f"Se sumaron o actualizaron {cantidad} observaciones desde la Google Sheet.",
+        )
 
     def _actualizar_rango_disponible(self):
         n = db.contar()
@@ -827,12 +885,12 @@ class App(ttk.Window):
         seccion(
             "Qué es este programa", bootstyle="info",
             texto=(
-                "Junta en una sola base de datos local todos los Excel anuales de observaciones "
-                "(uno por año, décadas de datos) para poder consultarlos y analizarlos rápido. "
-                "Es independiente del programa de carga diaria: no se conecta a internet, no lee "
-                "ni escribe la Google Sheet, y nada de lo que hagas acá (ni importar, ni exportar) "
-                "puede afectar la carga de observaciones de todos los días. Todo queda guardado en "
-                "este mismo equipo, en el archivo historico.db."
+                "Junta en una sola base de datos local las observaciones — los Excel anuales viejos "
+                "(décadas de datos) y, además, lo que se va cargando día a día desde el programa de "
+                "carga diaria — para poder consultarlas y analizarlas rápido. Nada de lo que hagas acá "
+                "(importar, actualizar desde la Sheet, exportar) puede modificar la carga diaria: esto "
+                "solo LEE, nunca escribe en la Google Sheet ni en los Excel. Todo lo que trae queda "
+                "guardado en este mismo equipo, en el archivo historico.db."
             ),
         )
 
@@ -847,6 +905,19 @@ class App(ttk.Window):
                 "Cada observación se identifica por su fecha + hora: si una fila ya existía, importarla "
                 "de nuevo la actualiza en vez de duplicarla — así que reimportar un Excel corregido, o "
                 "apretar los botones varias veces de más, nunca rompe nada."
+            ),
+        )
+
+        seccion(
+            "Sumar lo cargado por el otro programa",
+            texto=(
+                "\"Actualizar desde la Sheet\" trae las observaciones que ya están cargadas en la "
+                "misma Google Sheet que usan el programa de carga diaria y la web — así el año en "
+                "curso se va completando solo, sin necesitar un Excel a mano en paralelo. Necesita "
+                "conexión a internet (es la única parte de este programa que la usa). Las "
+                "observaciones descartadas (en el otro programa) no se traen — se entiende que acá "
+                "solo interesa el dato ya confirmado. Igual que al importar Excel, una observación "
+                "que ya existía se actualiza en vez de duplicarse."
             ),
         )
 
