@@ -424,6 +424,67 @@ class App(ttk.Window):
         if not self._datos_periodo_actual:
             messagebox.showinfo("Exportar a CSV", "Primero graficá un período (botón 'Graficar').")
             return
+        self._abrir_selector_columnas_csv()
+
+    def _abrir_selector_columnas_csv(self):
+        # Fecha y Hora van siempre (sin tilde, no tiene sentido exportar
+        # sin saber a qué momento corresponde cada fila) — acá solo se
+        # eligen las variables.
+        columnas_opcionales = [(c, e) for c, e in db.COLUMNAS if c not in ("fecha", "hora")]
+        guardadas = config.cargar().get("columnas_csv")
+        seleccion_guardada = set(guardadas) if guardadas else {c for c, _e in columnas_opcionales}
+
+        ventana = tk.Toplevel(self)
+        ventana.title("Elegir columnas a exportar")
+        ventana.transient(self)
+        ventana.grab_set()
+
+        ttk.Label(
+            ventana, text="Tildá las variables que querés incluir en el CSV (Fecha y Hora van siempre):",
+            padding=(12, 12, 12, 6),
+        ).pack(anchor="w")
+
+        marco_check = ttk.Frame(ventana, padding=(12, 0))
+        marco_check.pack(fill="both", expand=True)
+
+        variables = {}
+        for i, (clave, etiqueta) in enumerate(columnas_opcionales):
+            var = tk.BooleanVar(value=clave in seleccion_guardada)
+            variables[clave] = var
+            fila, col = divmod(i, 3)
+            ttk.Checkbutton(marco_check, text=etiqueta, variable=var).grid(
+                row=fila, column=col, sticky="w", padx=6, pady=3,
+            )
+
+        def marcar_todas(valor):
+            for var in variables.values():
+                var.set(valor)
+
+        barra_botones = ttk.Frame(ventana, padding=12)
+        barra_botones.pack(fill="x")
+        ttk.Button(
+            barra_botones, text="Marcar todas", command=lambda: marcar_todas(True), bootstyle="secondary-outline",
+        ).pack(side="left")
+        ttk.Button(
+            barra_botones, text="Desmarcar todas", command=lambda: marcar_todas(False), bootstyle="secondary-outline",
+        ).pack(side="left", padx=(6, 0))
+
+        def confirmar():
+            seleccionadas = [clave for clave, _e in columnas_opcionales if variables[clave].get()]
+            if not seleccionadas:
+                messagebox.showinfo("Exportar a CSV", "Tildá al menos una variable para exportar.")
+                return
+            config.guardar({"columnas_csv": seleccionadas})
+            ventana.destroy()
+            self._exportar_csv_con_columnas(["fecha", "hora"] + seleccionadas)
+
+        ttk.Button(barra_botones, text="Exportar...", command=confirmar, bootstyle="primary").pack(side="right")
+        ttk.Button(
+            barra_botones, text="Cancelar", command=ventana.destroy, bootstyle="secondary",
+        ).pack(side="right", padx=(0, 6))
+
+    def _exportar_csv_con_columnas(self, columnas):
+        etiquetas = dict(db.COLUMNAS)
         ruta = filedialog.asksaveasfilename(
             title="Exportar período a CSV", defaultextension=".csv",
             initialfile="historico_periodo.csv", filetypes=[("CSV (separado por comas)", "*.csv")],
@@ -434,9 +495,9 @@ class App(ttk.Window):
             with open(ruta, "w", newline="", encoding="utf-8-sig") as f:
                 f.write("sep=,\n")  # para que Excel en configuración regional argentina no mezcle todo en una columna
                 escritor = csv.writer(f)
-                escritor.writerow([etiqueta for _c, etiqueta in db.COLUMNAS])
+                escritor.writerow([etiquetas[c] for c in columnas])
                 for fila in self._datos_periodo_actual:
-                    escritor.writerow([fila.get(clave) for clave, _e in db.COLUMNAS])
+                    escritor.writerow([fila.get(c) for c in columnas])
         except Exception as e:
             messagebox.showerror("No se pudo exportar", str(e))
             return
