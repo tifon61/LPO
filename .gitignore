@@ -6,3 +6,4 @@ programa/build/
 programa/dist/
 programa/Output/
 programa/*.spec
+data/davis-api.json
