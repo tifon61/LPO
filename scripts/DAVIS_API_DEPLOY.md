@@ -130,7 +130,7 @@ saca `/davis-api` antes de pasarle el pedido a nginx).
 - `estacion`: nombre, coordenadas, altura y altura del anemómetro (40 m).
 - `unidades`: la unidad de cada campo de los registros (km/h, °C, hPa, mm...).
 - `nota_tiempo`: el `timestamp` es el FIN del intervalo de 5 minutos, en hora
-  argentina; datos crudos, sin control de calidad.
+  argentina.
 - `ultimo` y `historial_24h`: los registros.
 
 ## Notas
