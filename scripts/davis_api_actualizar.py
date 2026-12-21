@@ -80,7 +80,7 @@ CAMPOS_PUBLICOS = ("fecha", "hora", "timestamp", *UNIDADES, "viento_fuente")
 NOTA_TIEMPO = (
     "Un registro cada 5 minutos, en hora argentina (UTC−3). El timestamp es el FIN del "
     "intervalo: el registro de las 09:15 cubre de 09:10 a 09:15 (máximas, ráfagas y lluvia "
-    "son de ese intervalo). Datos crudos de la estación, sin control de calidad."
+    "son de ese intervalo)."
 )
 
 
