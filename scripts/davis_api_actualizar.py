@@ -59,6 +59,9 @@ ESTACION = {
 
 # Unidades de cada campo de los registros (confirmadas con las páginas de Campo y
 # Torre de la FCAG el 21/12/2026). Las del viento son las de Torre; el resto, de Campo.
+# La presión es a nivel de estación: comparada con La Plata Aero (oct-dic 2026, ~1300
+# horas) da 1,5-1,7 hPa menos que su presión al nivel del mar y 1,0 hPa más que su
+# presión de estación (Aero a 23 m), con desvío de 0,2 hPa: lo esperable para 15 m.
 UNIDADES = {
     "temp_out": "°C", "temp_max": "°C", "temp_min": "°C",
     "humedad_out": "%", "punto_rocio": "°C",
@@ -67,7 +70,7 @@ UNIDADES = {
     "viento_recorrido_km": "km",
     "sensacion_termica": "°C (temperatura y viento)", "indice_calor": "°C (temperatura y humedad)",
     "indice_thw": "°C (temperatura, humedad y viento)",
-    "presion": "hPa (probablemente reducida al nivel del mar por la consola Davis; por confirmar)",
+    "presion": "hPa, a nivel de ESTACIÓN (15 m), NO reducida al nivel del mar: para comparar con presiones al nivel del mar, sumar ~1,8 hPa",
     "lluvia_mm": "mm caídos en el intervalo (el pluviómetro mide de a 0,2 mm)", "lluvia_intensidad": "mm/h (máxima del intervalo)",
     "grados_dia_calefaccion": "°C·día", "grados_dia_refrigeracion": "°C·día",
     "temp_in": "°C (consola, interior)", "humedad_in": "% (consola, interior)",
