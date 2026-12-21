@@ -62,24 +62,20 @@ ESTACION = {
 # La presión es a nivel de estación: comparada con La Plata Aero (oct-dic 2026, ~1300
 # horas) da 1,5-1,7 hPa menos que su presión al nivel del mar y 1,0 hPa más que su
 # presión de estación (Aero a 23 m), con desvío de 0,2 hPa: lo esperable para 15 m.
+# Solo se publican variables meteorológicas básicas del exterior. Se dejan afuera
+# las de la consola (temperatura/humedad interior), las de diagnóstico de la
+# transmisión (muestras, canal, % de recepción, intervalo) y las derivadas propias
+# de Davis (THW, grados-día, recorrido del viento).
 UNIDADES = {
-    "temp_out": "°C", "temp_max": "°C", "temp_min": "°C",
+    "temp_out": "°C", "temp_max": "°C (máxima del intervalo)", "temp_min": "°C (mínima del intervalo)",
     "humedad_out": "%", "punto_rocio": "°C",
-    "viento_vel": "km/h (promedio del intervalo)", "viento_vel_max": "km/h (ráfaga máxima del intervalo)",
-    "viento_dir": "rumbo de 16 puntos (N, NNE, ...; de dónde viene)", "viento_dir_max": "rumbo de la ráfaga máxima",
-    "viento_recorrido_km": "km",
+    "viento_vel": "km/h (promedio del intervalo)", "viento_dir": "rumbo de 16 puntos (N, NNE, ...; de dónde viene)",
+    "viento_vel_max": "km/h (ráfaga máxima del intervalo)", "viento_dir_max": "rumbo de la ráfaga máxima",
     "sensacion_termica": "°C (temperatura y viento)", "indice_calor": "°C (temperatura y humedad)",
-    "indice_thw": "°C (temperatura, humedad y viento)",
     "presion": "hPa, a nivel de ESTACIÓN (15 m), NO reducida al nivel del mar: para comparar con presiones al nivel del mar, sumar ~1,8 hPa",
     "lluvia_mm": "mm caídos en el intervalo (el pluviómetro mide de a 0,2 mm)", "lluvia_intensidad": "mm/h (máxima del intervalo)",
-    "grados_dia_calefaccion": "°C·día", "grados_dia_refrigeracion": "°C·día",
-    "temp_in": "°C (consola, interior)", "humedad_in": "% (consola, interior)",
-    "punto_rocio_in": "°C (consola, interior)", "indice_calor_in": "°C (consola, interior)",
-    "muestras_viento": "cantidad de lecturas de viento en el intervalo",
-    "transmision_viento": "canal del transmisor de viento (número, sin unidad)",
-    "recepcion_iss_pct": "% de paquetes recibidos del sensor exterior",
-    "intervalo_archivo_min": "min",
 }
+CAMPOS_PUBLICOS = ("fecha", "hora", "timestamp", *UNIDADES, "viento_fuente")
 
 NOTA_TIEMPO = (
     "Un registro cada 5 minutos, en hora argentina (UTC−3). El timestamp es el FIN del "
@@ -111,7 +107,7 @@ def _fusionar_viento(registros_campo, torre_por_timestamp):
             r["viento_fuente"] = "torre"
         else:
             r["viento_fuente"] = "no_disponible"
-        fusionados.append(r)
+        fusionados.append({k: r.get(k) for k in CAMPOS_PUBLICOS})
     return fusionados
 
 
