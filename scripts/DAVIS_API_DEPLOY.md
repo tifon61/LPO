@@ -146,3 +146,18 @@ saca `/davis-api` antes de pasarle el pedido a nginx).
 - El script sobreescribe el archivo de forma atómica (escribe en un
   `.tmp` y después lo renombra), así que nginx nunca va a servir un JSON a
   medio escribir, aunque el cron se superponga con una lectura.
+
+## 7. Versión para el servidor web de la facultad (un solo archivo)
+
+`scripts/davis_api_fcag.py` hace lo mismo que `davis_api_actualizar.py` pero
+en **un solo archivo y sin dependencias** (solo Python 3): pensado para
+correr en el servidor donde ya están los `downld08.txt`, leyéndolos del disco.
+Es un archivo aparte a propósito: si falla, no rompe ningún otro script.
+
+```bash
+python3 davis_api_fcag.py --campo /ruta/davis/campo/downld08.txt \
+    --torre /ruta/davis/torre/downld08.txt --salida /ruta/publica/davis/davis.json
+```
+
+Con cron cada 5 minutos, o llamándolo desde otro script de Python con
+`davis_api_fcag.generar(campo, torre, salida)` (ver el encabezado del archivo).
