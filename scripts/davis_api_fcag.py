@@ -50,15 +50,6 @@ ESTACION = {
     "instrumento": "Davis (software WeatherLink)",
 }
 
-# Unidades de cada campo de los registros (confirmadas con las páginas de Campo y
-# Torre de la FCAG el 21/12/2026). Las del viento son las de Torre; el resto, de Campo.
-# La presión es a nivel de estación: comparada con La Plata Aero (oct-dic 2026, ~1300
-# horas) da 1,5-1,7 hPa menos que su presión al nivel del mar y 1,0 hPa más que su
-# presión de estación (Aero a 23 m), con desvío de 0,2 hPa: lo esperable para 15 m.
-# Solo se publican variables meteorológicas básicas del exterior. Se dejan afuera
-# las de la consola (temperatura/humedad interior), las de diagnóstico de la
-# transmisión (muestras, canal, % de recepción, intervalo) y las derivadas propias
-# de Davis (THW, grados-día, recorrido del viento).
 UNIDADES = {
     "temp_out": "°C", "temp_max": "°C (máxima del intervalo)", "temp_min": "°C (mínima del intervalo)",
     "humedad_out": "%", "punto_rocio": "°C",
