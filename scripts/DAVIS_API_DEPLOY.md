@@ -110,6 +110,29 @@ no lo dejes corriendo así en producción (no es tan robusto como nginx ante
 reinicios, muchas conexiones, etc.), pero sirve para confirmar que el JSON
 se puede leer desde otra máquina.
 
+## 6. Publicarlo en internet con Tailscale Funnel (como quedó en el servidor tifon)
+
+Si la máquina ya publica otra cosa por Funnel en la dirección principal (en el
+servidor tifon, la copia pública de la plataforma meteo, puerto 8081), **no**
+uses `tailscale funnel --bg 8088` a secas: reemplaza la dirección principal y
+tapa lo que había. Publicalo en una ruta propia:
+
+```bash
+sudo tailscale funnel --bg --set-path /davis-api http://127.0.0.1:8088
+tailscale funnel status     # tiene que mostrar "/" y "/davis-api" por separado
+```
+
+La URL queda `https://<maquina>.<red>.ts.net/davis-api/davis.json` (Funnel le
+saca `/davis-api` antes de pasarle el pedido a nginx).
+
+## Qué trae el JSON
+
+- `estacion`: nombre, coordenadas, altura y altura del anemómetro (40 m).
+- `unidades`: la unidad de cada campo de los registros (km/h, °C, hPa, mm...).
+- `nota_tiempo`: el `timestamp` es el FIN del intervalo de 5 minutos, en hora
+  argentina; datos crudos, sin control de calidad.
+- `ultimo` y `historial_24h`: los registros.
+
 ## Notas
 
 - La EMA Campo (la que lee este archivo) **no tiene anemómetro instalado**.
