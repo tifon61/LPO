@@ -3,10 +3,10 @@
     "san_vicente": {
       "monitoring_since": "2026-08-22T12:09:31.885612+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 154.0h",
+      "current_reason": "Sin datos nuevos hace 161.3h",
       "down_since": "2026-12-18T02:32:26.916673+00:00",
       "last_data_timestamp": "2026-12-17T23:19:51+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 32,
       "incidents": [
         {
@@ -199,7 +199,7 @@
           "start": "2026-12-18T02:32:26.916673+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 154.0h"
+          "reason": "Sin datos nuevos hace 161.3h"
         }
       ],
       "display_name": "San Vicente (La Plata)"
@@ -209,8 +209,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-24T09:18:36+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_data_timestamp": "2026-12-24T16:38:36+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -225,10 +225,10 @@
     "ema_verde": {
       "monitoring_since": "2026-08-22T12:09:31.885612+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 500.4h",
+      "current_reason": "Sin datos nuevos hace 507.7h",
       "down_since": "2026-12-03T20:13:56.087048+00:00",
       "last_data_timestamp": "2026-12-03T12:58:30+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -265,7 +265,7 @@
           "start": "2026-12-03T20:13:56.087048+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 500.4h"
+          "reason": "Sin datos nuevos hace 507.7h"
         }
       ],
       "display_name": "EMA Verde (Facultad, en prueba)"
@@ -276,7 +276,7 @@
       "current_reason": "No se pudo conectar: HTTP 204",
       "down_since": "2026-10-02T19:41:02.541438+00:00",
       "last_data_timestamp": "2026-10-02T14:52:45+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -293,8 +293,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-24T09:19:56+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_data_timestamp": "2026-12-24T16:40:25+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 9,
       "incidents": [
         {
@@ -359,8 +359,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-24T09:21:07+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_data_timestamp": "2026-12-24T16:41:43+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -407,8 +407,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-24T09:20:20+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_data_timestamp": "2026-12-24T16:38:54+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 9,
       "incidents": [
         {
@@ -471,10 +471,10 @@
     "bavio_temp_hum": {
       "monitoring_since": "2026-08-26T01:14:18.709430+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 41.4h",
+      "current_reason": "Sin datos nuevos hace 48.7h",
       "down_since": "2026-12-18T23:21:03.290960+00:00",
       "last_data_timestamp": "2026-12-22T15:58:07+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 5,
       "incidents": [
         {
@@ -505,7 +505,7 @@
           "start": "2026-12-18T23:21:03.290960+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 41.4h"
+          "reason": "Sin datos nuevos hace 48.7h"
         }
       ],
       "display_name": "EP N°23 (Bavío / EMA Violeta) — Temp/Humedad"
@@ -513,10 +513,10 @@
     "bavio_pluvio": {
       "monitoring_since": "2026-08-26T01:14:18.709430+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 41.4h",
+      "current_reason": "Sin datos nuevos hace 48.7h",
       "down_since": "2026-12-20T19:35:53.218434+00:00",
       "last_data_timestamp": "2026-12-22T15:58:07+00:00",
-      "last_check": "2026-12-24T09:20:50.370531+00:00",
+      "last_check": "2026-12-24T16:40:50.264573+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -553,7 +553,7 @@
           "start": "2026-12-20T19:35:53.218434+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 41.4h"
+          "reason": "Sin datos nuevos hace 48.7h"
         }
       ],
       "display_name": "EP N°23 (Bavío / EMA Violeta) — Pluviómetro"
