@@ -7,3 +7,5 @@ programa/dist/
 programa/Output/
 programa/*.spec
 data/davis-api.json
+historico/historico.db
+historico/config.json
