@@ -110,6 +110,29 @@ no lo dejes corriendo así en producción (no es tan robusto como nginx ante
 reinicios, muchas conexiones, etc.), pero sirve para confirmar que el JSON
 se puede leer desde otra máquina.
 
+## 6. Publicarlo en internet con Tailscale Funnel (como quedó en el servidor tifon)
+
+Si la máquina ya publica otra cosa por Funnel en la dirección principal (en el
+servidor tifon, la copia pública de la plataforma meteo, puerto 8081), **no**
+uses `tailscale funnel --bg 8088` a secas: reemplaza la dirección principal y
+tapa lo que había. Publicalo en una ruta propia:
+
+```bash
+sudo tailscale funnel --bg --set-path /davis-api http://127.0.0.1:8088
+tailscale funnel status     # tiene que mostrar "/" y "/davis-api" por separado
+```
+
+La URL queda `https://<maquina>.<red>.ts.net/davis-api/davis.json` (Funnel le
+saca `/davis-api` antes de pasarle el pedido a nginx).
+
+## Qué trae el JSON
+
+- `estacion`: nombre, coordenadas, altura y altura del anemómetro (40 m).
+- `unidades`: la unidad de cada campo de los registros (km/h, °C, hPa, mm...).
+- `nota_tiempo`: el `timestamp` es el FIN del intervalo de 5 minutos, en hora
+  argentina.
+- `ultimo` y `historial_24h`: los registros.
+
 ## Notas
 
 - La EMA Campo (la que lee este archivo) **no tiene anemómetro instalado**.
@@ -123,3 +146,18 @@ se puede leer desde otra máquina.
 - El script sobreescribe el archivo de forma atómica (escribe en un
   `.tmp` y después lo renombra), así que nginx nunca va a servir un JSON a
   medio escribir, aunque el cron se superponga con una lectura.
+
+## 7. Versión para el servidor web de la facultad (un solo archivo)
+
+`scripts/davis_api_fcag.py` hace lo mismo que `davis_api_actualizar.py` pero
+en **un solo archivo y sin dependencias** (solo Python 3): pensado para
+correr en el servidor donde ya están los `downld08.txt`, leyéndolos del disco.
+Es un archivo aparte a propósito: si falla, no rompe ningún otro script.
+
+```bash
+python3 davis_api_fcag.py --campo /ruta/davis/campo/downld08.txt \
+    --torre /ruta/davis/torre/downld08.txt --salida /ruta/publica/davis/davis.json
+```
+
+Con cron cada 5 minutos, o llamándolo desde otro script de Python con
+`davis_api_fcag.generar(campo, torre, salida)` (ver el encabezado del archivo).

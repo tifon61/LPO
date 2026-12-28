@@ -40,8 +40,47 @@ CAMPOS_VIENTO = ("viento_vel", "viento_dir", "viento_recorrido_km", "viento_vel_
 
 NOTA_VIENTO = (
     "El viento sale de la EMA Torre (Campo no tiene anemómetro). "
+    "El anemómetro de Torre está a 40 m de altura, no a los 10 m estándar de la OMM: "
+    "el viento ahí es más fuerte que a 10 m y no se compara directo con otras estaciones. "
     "El sitio de Torre tiene árboles cerca que pueden meter turbulencia "
     "en la lectura de ráfaga y dirección: tratarlas con cautela."
+)
+
+# Metadatos de la estación (de la página de la EMA en el sitio de la FCAG).
+ESTACION = {
+    "nombre": "Estación Meteorológica Automática La Plata Observatorio",
+    "institucion": "Facultad de Ciencias Astronómicas y Geofísicas (FCAG), UNLP",
+    "latitud": -34.9067,            # 34° 54' 24" S
+    "longitud": -57.9322,           # 57° 55' 56" O
+    "altura_m": 15,                 # sobre el nivel del mar
+    "altura_anemometro_m": 40,      # EMA Torre (también el sensor de radiación)
+    "instrumento": "Davis (software WeatherLink)",
+}
+
+# Unidades de cada campo de los registros (confirmadas con las páginas de Campo y
+# Torre de la FCAG el 21/12/2026). Las del viento son las de Torre; el resto, de Campo.
+# La presión es a nivel de estación: comparada con La Plata Aero (oct-dic 2026, ~1300
+# horas) da 1,5-1,7 hPa menos que su presión al nivel del mar y 1,0 hPa más que su
+# presión de estación (Aero a 23 m), con desvío de 0,2 hPa: lo esperable para 15 m.
+# Solo se publican variables meteorológicas básicas del exterior. Se dejan afuera
+# las de la consola (temperatura/humedad interior), las de diagnóstico de la
+# transmisión (muestras, canal, % de recepción, intervalo) y las derivadas propias
+# de Davis (THW, grados-día, recorrido del viento).
+UNIDADES = {
+    "temp_out": "°C", "temp_max": "°C (máxima del intervalo)", "temp_min": "°C (mínima del intervalo)",
+    "humedad_out": "%", "punto_rocio": "°C",
+    "viento_vel": "km/h (promedio del intervalo)", "viento_dir": "rumbo de 16 puntos (N, NNE, ...; de dónde viene)",
+    "viento_vel_max": "km/h (ráfaga máxima del intervalo)", "viento_dir_max": "rumbo de la ráfaga máxima",
+    "sensacion_termica": "°C (temperatura y viento)", "indice_calor": "°C (temperatura y humedad)",
+    "presion": "hPa, a nivel de ESTACIÓN (15 m), NO reducida al nivel del mar: para comparar con presiones al nivel del mar, sumar ~1,8 hPa",
+    "lluvia_mm": "mm caídos en el intervalo (el pluviómetro mide de a 0,2 mm)", "lluvia_intensidad": "mm/h (máxima del intervalo)",
+}
+CAMPOS_PUBLICOS = ("fecha", "hora", "timestamp", *UNIDADES, "viento_fuente")
+
+NOTA_TIEMPO = (
+    "Un registro cada 5 minutos, en hora argentina (UTC−3). El timestamp es el FIN del "
+    "intervalo: el registro de las 09:15 cubre de 09:10 a 09:15 (máximas, ráfagas y lluvia "
+    "son de ese intervalo)."
 )
 
 
@@ -68,7 +107,7 @@ def _fusionar_viento(registros_campo, torre_por_timestamp):
             r["viento_fuente"] = "torre"
         else:
             r["viento_fuente"] = "no_disponible"
-        fusionados.append(r)
+        fusionados.append({k: r.get(k) for k in CAMPOS_PUBLICOS})
     return fusionados
 
 
@@ -99,6 +138,9 @@ def main():
     salida_json = {
         "actualizado_utc": datetime.now(timezone.utc).isoformat(),
         "estacion_base": "Campo",
+        "estacion": ESTACION,
+        "unidades": UNIDADES,
+        "nota_tiempo": NOTA_TIEMPO,
         "nota_viento": NOTA_VIENTO,
         "fuente_campo": parser.DAVIS_URL_CAMPO,
         "fuente_torre": parser.DAVIS_URL_TORRE,
