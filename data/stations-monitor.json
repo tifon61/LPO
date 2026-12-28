@@ -3,10 +3,10 @@
     "san_vicente": {
       "monitoring_since": "2026-08-22T12:09:31.885612+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 251.3h",
+      "current_reason": "Sin datos nuevos hace 4.3h",
       "down_since": "2026-12-18T02:32:26.916673+00:00",
-      "last_data_timestamp": "2026-12-17T23:19:51+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "last_data_timestamp": "2026-12-28T16:53:25+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 32,
       "incidents": [
         {
@@ -199,7 +199,7 @@
           "start": "2026-12-18T02:32:26.916673+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 251.3h"
+          "reason": "Sin datos nuevos hace 4.3h"
         }
       ],
       "display_name": "San Vicente (La Plata)"
@@ -209,8 +209,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-28T10:38:35+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "last_data_timestamp": "2026-12-28T21:08:35+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -224,11 +224,11 @@
     },
     "ema_verde": {
       "monitoring_since": "2026-08-22T12:09:31.885612+00:00",
-      "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 597.7h",
-      "down_since": "2026-12-03T20:13:56.087048+00:00",
-      "last_data_timestamp": "2026-12-03T12:58:30+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "current_status": "up",
+      "current_reason": null,
+      "down_since": null,
+      "last_data_timestamp": "2026-12-28T21:08:51+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -263,8 +263,8 @@
         },
         {
           "start": "2026-12-03T20:13:56.087048+00:00",
-          "end": null,
-          "duration_minutes": null,
+          "end": "2026-12-28T21:08:51.956838+00:00",
+          "duration_minutes": 36054.9,
           "reason": "Sin datos nuevos hace 597.7h"
         }
       ],
@@ -276,7 +276,7 @@
       "current_reason": "No se pudo conectar: HTTP 204",
       "down_since": "2026-10-02T19:41:02.541438+00:00",
       "last_data_timestamp": "2026-10-02T14:52:45+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -293,8 +293,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-28T10:39:11+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "last_data_timestamp": "2026-12-28T21:08:06+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 9,
       "incidents": [
         {
@@ -359,8 +359,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-28T10:40:10+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "last_data_timestamp": "2026-12-28T21:09:23+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -404,12 +404,12 @@
     },
     "ema_blanca": {
       "monitoring_since": "2026-08-22T12:27:00.532332+00:00",
-      "current_status": "up",
-      "current_reason": null,
-      "down_since": null,
-      "last_data_timestamp": "2026-12-28T10:38:12+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
-      "current_issue_number": 9,
+      "current_status": "down",
+      "current_reason": "Sin datos nuevos hace 5.4h",
+      "down_since": "2026-12-28T21:08:51.956838+00:00",
+      "last_data_timestamp": "2026-12-28T15:47:03+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
+      "current_issue_number": 10,
       "incidents": [
         {
           "start": "2026-09-07T15:16:21.475561+00:00",
@@ -464,17 +464,23 @@
           "end": "2026-11-16T06:56:24.946161+00:00",
           "duration_minutes": 395.1,
           "reason": "Sin datos nuevos hace 3.2h"
+        },
+        {
+          "start": "2026-12-28T21:08:51.956838+00:00",
+          "end": null,
+          "duration_minutes": null,
+          "reason": "Sin datos nuevos hace 5.4h"
         }
       ],
       "display_name": "EMA Blanca"
     },
     "bavio_temp_hum": {
       "monitoring_since": "2026-08-26T01:14:18.709430+00:00",
-      "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 138.7h",
-      "down_since": "2026-12-18T23:21:03.290960+00:00",
-      "last_data_timestamp": "2026-12-22T15:58:07+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "current_status": "up",
+      "current_reason": null,
+      "down_since": null,
+      "last_data_timestamp": "2026-12-28T21:08:37+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 5,
       "incidents": [
         {
@@ -503,8 +509,8 @@
         },
         {
           "start": "2026-12-18T23:21:03.290960+00:00",
-          "end": null,
-          "duration_minutes": null,
+          "end": "2026-12-28T21:08:51.956838+00:00",
+          "duration_minutes": 14267.8,
           "reason": "Sin datos nuevos hace 138.7h"
         }
       ],
@@ -512,11 +518,11 @@
     },
     "bavio_pluvio": {
       "monitoring_since": "2026-08-26T01:14:18.709430+00:00",
-      "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 138.7h",
-      "down_since": "2026-12-20T19:35:53.218434+00:00",
-      "last_data_timestamp": "2026-12-22T15:58:07+00:00",
-      "last_check": "2026-12-28T10:39:18.743972+00:00",
+      "current_status": "up",
+      "current_reason": null,
+      "down_since": null,
+      "last_data_timestamp": "2026-12-28T21:08:37+00:00",
+      "last_check": "2026-12-28T21:08:51.956838+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -551,8 +557,8 @@
         },
         {
           "start": "2026-12-20T19:35:53.218434+00:00",
-          "end": null,
-          "duration_minutes": null,
+          "end": "2026-12-28T21:08:51.956838+00:00",
+          "duration_minutes": 11613.0,
           "reason": "Sin datos nuevos hace 138.7h"
         }
       ],
