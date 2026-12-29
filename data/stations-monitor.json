@@ -3,10 +3,10 @@
     "san_vicente": {
       "monitoring_since": "2026-08-22T12:09:31.885612+00:00",
       "current_status": "down",
-      "current_reason": "Sin datos nuevos hace 18.8h",
+      "current_reason": "Sin datos nuevos hace 26.2h",
       "down_since": "2026-12-18T02:32:26.916673+00:00",
       "last_data_timestamp": "2026-12-28T16:53:25+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 32,
       "incidents": [
         {
@@ -199,7 +199,7 @@
           "start": "2026-12-18T02:32:26.916673+00:00",
           "end": null,
           "duration_minutes": null,
-          "reason": "Sin datos nuevos hace 18.8h"
+          "reason": "Sin datos nuevos hace 26.2h"
         }
       ],
       "display_name": "San Vicente (La Plata)"
@@ -209,8 +209,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-29T11:38:35+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_data_timestamp": "2026-12-29T19:03:35+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -227,8 +227,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-29T11:39:19+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_data_timestamp": "2026-12-29T19:07:21+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -276,7 +276,7 @@
       "current_reason": "No se pudo conectar: HTTP 204",
       "down_since": "2026-10-02T19:41:02.541438+00:00",
       "last_data_timestamp": "2026-10-02T14:52:45+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 1,
       "incidents": [
         {
@@ -293,8 +293,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-29T11:38:26+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_data_timestamp": "2026-12-29T19:07:15+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 9,
       "incidents": [
         {
@@ -359,8 +359,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-29T11:40:07+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_data_timestamp": "2026-12-29T19:08:11+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
@@ -407,8 +407,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-29T11:36:15+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_data_timestamp": "2026-12-29T19:05:19+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 10,
       "incidents": [
         {
@@ -479,8 +479,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-29T11:38:41+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_data_timestamp": "2026-12-29T19:07:10+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 5,
       "incidents": [
         {
@@ -521,8 +521,8 @@
       "current_status": "up",
       "current_reason": null,
       "down_since": null,
-      "last_data_timestamp": "2026-12-29T11:38:41+00:00",
-      "last_check": "2026-12-29T11:39:20.751821+00:00",
+      "last_data_timestamp": "2026-12-29T19:07:10+00:00",
+      "last_check": "2026-12-29T19:07:41.587184+00:00",
       "current_issue_number": 6,
       "incidents": [
         {
