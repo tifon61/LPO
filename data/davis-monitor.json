@@ -3,8 +3,8 @@
   "current_status": "up",
   "current_reason": null,
   "down_since": null,
-  "last_data_timestamp": "2026-12-30T15:15:00+00:00",
-  "last_check": "2026-12-30T15:23:02.780911+00:00",
+  "last_data_timestamp": "2026-12-30T21:25:00+00:00",
+  "last_check": "2026-12-30T21:31:00.736475+00:00",
   "current_issue_number": 13,
   "incidents": [
     {
