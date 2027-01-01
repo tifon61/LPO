@@ -1,10 +1,10 @@
 {
   "monitoring_since": "2026-08-21T20:43:17.283376+00:00",
   "current_status": "down",
-  "current_reason": "Datos desactualizados: último registro hace 12.1h",
+  "current_reason": "Datos desactualizados: último registro hace 20.0h",
   "down_since": "2027-01-01T02:59:06.484009+00:00",
   "last_data_timestamp": "2026-12-31T22:40:00+00:00",
-  "last_check": "2027-01-01T10:46:57.913955+00:00",
+  "last_check": "2027-01-01T18:39:24.972191+00:00",
   "current_issue_number": 14,
   "incidents": [
     {
@@ -89,7 +89,7 @@
       "start": "2027-01-01T02:59:06.484009+00:00",
       "end": null,
       "duration_minutes": null,
-      "reason": "Datos desactualizados: último registro hace 12.1h"
+      "reason": "Datos desactualizados: último registro hace 20.0h"
     }
   ]
 }
